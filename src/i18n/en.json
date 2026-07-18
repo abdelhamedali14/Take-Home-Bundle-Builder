@@ -1,0 +1,52 @@
+{
+  "header": {
+    "title": "Let's get started!",
+    "subtitle": "Build your personalized protection system"
+  },
+  "builder": {
+    "stepLabel": "Step {index} of {total}",
+    "selected": "{count} selected",
+    "next": "Next: {title}",
+    "learnMore": "Learn More"
+  },
+  "review": {
+    "eyebrow": "REVIEW",
+    "title": "Your security system",
+    "subtitle": "Review your personalized protection system designed to keep what matters most safe.",
+    "empty": "Nothing selected yet. Add cameras, sensors or accessories from the builder to start your system.",
+    "groups": {
+      "cameras": "Cameras",
+      "sensors": "Sensors",
+      "accessories": "Accessories",
+      "plan": "Plan"
+    }
+  },
+  "summary": {
+    "free": "FREE",
+    "required": "Required",
+    "shipping": "Fast Shipping",
+    "shippingValue": "FREE",
+    "returnsTitle": "30-day hassle-free returns",
+    "returnsBody": "If you're not totally in love with the product, we will refund you 100%.",
+    "financing": "as low as {amount}/mo",
+    "total": "Total",
+    "youSave": "You save {amount}",
+    "savingsBanner": "Congrats! You're saving {amount} on your security bundle!",
+    "perMonth": "{amount}/mo"
+  },
+  "actions": {
+    "checkout": "Checkout",
+    "saveForLater": "Save my system for later",
+    "saved": "System saved"
+  },
+  "toasts": {
+    "checkout": "Order confirmed — {total} total. Thank you!",
+    "saved": "Your system was saved. It will be here when you return."
+  },
+  "a11y": {
+    "color": "Color",
+    "quantityGroup": "{label} quantity",
+    "decrease": "Decrease {label}",
+    "increase": "Increase {label}"
+  }
+}

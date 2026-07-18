@@ -1,0 +1,26 @@
+/* 300 — light */
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 400 & 500 — Gilroy-Medium */
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-Medium.ttf') format('truetype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 600 & 700 — ExtraBold  */
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-ExtraBold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}

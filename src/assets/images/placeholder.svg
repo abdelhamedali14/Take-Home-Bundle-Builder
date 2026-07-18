@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Product image placeholder">
+  <rect width="200" height="200" rx="16" fill="#F2F4F7"/>
+  <rect x="40" y="52" width="120" height="86" rx="10" fill="#E4E7EC"/>
+  <circle cx="100" cy="95" r="24" fill="#D0D5DD"/>
+  <circle cx="100" cy="95" r="10" fill="#98A2B3"/>
+  <rect x="70" y="150" width="60" height="8" rx="4" fill="#E4E7EC"/>
+</svg>
