@@ -29,14 +29,14 @@ It builds and runs from a clean clone — no environment variables, no backend.
 
 ## Tech stack
 
-| Concern        | Choice                                        |
-| -------------- | --------------------------------------------- |
-| Framework      | React 18 + TypeScript                         |
-| Build tool     | Vite 5                                         |
-| State          | Zustand (one small store)                     |
-| Styling        | Tailwind CSS, themed from CSS design tokens    |
-| Data           | Local JSON catalog (`src/data/products.json`) |
-| Persistence    | `localStorage`                                |
+| Concern     | Choice                                        |
+| ----------- | --------------------------------------------- |
+| Framework   | React 18 + TypeScript                         |
+| Build tool  | Vite 5                                        |
+| State       | Zustand (one small store)                     |
+| Styling     | Tailwind CSS, themed from CSS design tokens   |
+| Data        | Local JSON catalog (`src/data/products.json`) |
+| Persistence | `localStorage`                                |
 
 No component library — the UI primitives (stepper, price, badge, toast) are
 hand-built to match the design.
@@ -69,14 +69,14 @@ A single Zustand store
 - product with variants → `productId::variantId`
 
 That keying is what keeps **each colour's quantity independent**. The card's
-stepper is bound to the *active* variant's key, so switching Red → Blue shows
+stepper is bound to the _active_ variant's key, so switching Red → Blue shows
 Blue's count while Red's is untouched — and the review panel lists every variant
 with a count above zero as its own line
 ([`selectors.ts` → `buildLineItems`](src/store/selectors.ts)).
 
 Because both the card stepper and the review-row stepper mutate the same keyed
 entry, they stay **in sync** for free — there is one source of truth, not two
-mirrored values. The "N selected" header counts *distinct products* with any
+mirrored values. The "N selected" header counts _distinct products_ with any
 quantity in that step. Totals separate one-time hardware from the monthly plan,
 and derive the pre-discount / final / savings figures.
 
@@ -89,19 +89,6 @@ it (quantities + which variant was active per product). The **Save my system
 for later** link remains as an explicit confirmation affordance: clicking it
 fires a toast and the link flips to ✓ **System saved**.
 
-Beyond the happy path, the load step is defensive
-([`reconcile()`](src/store/useBuilderStore.ts)):
-
-- the payload is **versioned** (`{ version, quantities, activeVariant }`); a
-  missing, corrupt, or wrong-version blob is ignored and the app falls back to
-  catalog defaults instead of crashing;
-- saved entries are **reconciled against the current catalog** — quantities or
-  variants for products that no longer exist are dropped, values are clamped, and
-  required minimums (the Sense Hub can't go below 1) are re-asserted;
-- quantities are rebuilt from the saved payload rather than merged with defaults,
-  so an item you deliberately removed **stays** removed.
-
-The Save link also reflects state: once saved and unchanged it shows a
 ✓ **System saved**; make a change and it returns to **Save my system for later**,
 so it's always clear whether your current system is stored.
 
@@ -157,25 +144,3 @@ one asset tree. `dist/` is disposable build output (`npm run build` recreates
 it) and stays untracked.
 
 ---
-
-## Decisions, tradeoffs & known gaps
-
-- **Checkout** is a placeholder, as allowed — it fires a confirmation toast with
-  the order total; there's nowhere to route to in a prototype.
-- **Autosave + explicit Save.** Every mutation persists immediately so
-  configure → leave → return always restores the system, even without clicking
-  the link; the Save link stays as the design's explicit confirmation (✓ System
-  saved). The accordion's open step is treated as ephemeral UI and always opens
-  on Step 1, per the spec, so it isn't persisted.
-- **Fonts.** Gilroy is licensed and self-hosted from `src/assets/fonts/*.ttf`
-  (bundled by Vite). Only Light / Medium / ExtraBold weights were available, so
-  the design's 400–700 range is mapped onto those three; the exact SemiBold isn't
-  present. Missing fonts degrade gracefully to `system-ui`.
-- **Missing product image.** No image asset was provided for *Wyze Cam
-  Floodlight v2*, so its card falls back to a generic placeholder via
-  [`resolveImage()`](src/data/assets.ts). Drop a
-  `Wyze Cam Floodlight v2.png` into `src/assets/images/` and it renders with no
-  code change.
-- **Styling fidelity** is approximated from the reference screenshots; the token
-  values in `tokens.css` are the single place to reconcile against exact Figma
-  values.
